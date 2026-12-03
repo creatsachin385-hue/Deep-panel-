@@ -86,7 +86,6 @@
                 android:background="@drawable/bg_char_holder"
                 android:layout_marginEnd="8dp">
 
-                <!-- Replace src with your transparent character PNG -->
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -161,131 +160,138 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Scrollable Content -->
+                <!-- Scrollable Content (FIXED: Single direct child wrapper) -->
                 <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:scrollbars="none">
 
-                    <!-- AIM TAB -->
                     <LinearLayout
-                        android:id="@+id/content_aim"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="Hook ADB" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_hook_adb" style="@style/CustomSwitch" />
-                        </LinearLayout>
+                        <!-- AIM TAB -->
+                        <LinearLayout
+                            android:id="@+id/content_aim"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
 
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="No Recoil" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_no_recoil" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="No Reload" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_no_reload" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="Ignore Knock" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_ignore_knock" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow" android:orientation="vertical">
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                                <TextView style="@style/CardRowTitle" android:text="Aimfov" android:layout_weight="1"/>
-                                <TextView android:id="@+id/txt_aimfov_val" style="@style/CardRowValue" android:text="120" />
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="Hook ADB" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_hook_adb" style="@style/CustomSwitch" />
                             </LinearLayout>
-                            <SeekBar android:id="@+id/seek_aimfov" style="@style/CustomSeekBar" android:progress="120" android:max="360" />
-                        </LinearLayout>
-                    </LinearLayout>
 
-                    <!-- VISUAL TAB -->
-                    <LinearLayout
-                        android:id="@+id/content_visual"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="ESP LINE" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_line" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="ESP BOX" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_box" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="ESP FILL BOX" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_fill" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="ESP NAME" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_name" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="ESP HEALTH" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_health" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="ESP SKELETON" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_skel" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="ESP MINI MAP" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_mini" style="@style/CustomSwitch" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="Streamer Mode" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_streamer" style="@style/CustomSwitch" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- BRUTAL TAB -->
-                    <LinearLayout
-                        android:id="@+id/content_brutal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <LinearLayout style="@style/CardRow" android:orientation="vertical">
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                                <TextView style="@style/CardRowTitle" android:text="Spinbot" android:layout_weight="1"/>
-                                <TextView android:id="@+id/txt_spinbot_val" style="@style/CardRowValue" android:text="360" />
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="No Recoil" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_no_recoil" style="@style/CustomSwitch" />
                             </LinearLayout>
-                            <SeekBar android:id="@+id/seek_spinbot" style="@style/CustomSeekBar" android:progress="360" android:max="360" />
-                        </LinearLayout>
 
-                        <LinearLayout style="@style/CardRow" android:orientation="vertical">
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                                <TextView style="@style/CardRowTitle" android:text="Fast Fire" android:layout_weight="1"/>
-                                <TextView android:id="@+id/txt_fastfire_val" style="@style/CardRowValue" android:text="290" />
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="No Reload" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_no_reload" style="@style/CustomSwitch" />
                             </LinearLayout>
-                            <SeekBar android:id="@+id/seek_fastfire" style="@style/CustomSeekBar" android:progress="290" android:max="500" />
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="Ignore Knock" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_ignore_knock" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow" android:orientation="vertical">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                                    <TextView style="@style/CardRowTitle" android:text="Aimfov" android:layout_weight="1"/>
+                                    <TextView android:id="@+id/txt_aimfov_val" style="@style/CardRowValue" android:text="120" />
+                                </LinearLayout>
+                                <SeekBar android:id="@+id/seek_aimfov" style="@style/CustomSeekBar" android:progress="120" android:max="360" />
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="Fly Hack" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_fly_hack" style="@style/CustomSwitch" />
+                        <!-- VISUAL TAB -->
+                        <LinearLayout
+                            android:id="@+id/content_visual"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="ESP LINE" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_line" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="ESP BOX" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_box" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="ESP FILL BOX" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_fill" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="ESP NAME" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_name" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="ESP HEALTH" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_health" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="ESP SKELETON" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_skel" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="ESP MINI MAP" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_esp_mini" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="Streamer Mode" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_streamer" style="@style/CustomSwitch" />
+                            </LinearLayout>
                         </LinearLayout>
 
-                        <LinearLayout style="@style/CardRow">
-                            <TextView style="@style/CardRowTitle" android:text="Enemypull" android:layout_weight="1"/>
-                            <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_enemypull" style="@style/CustomSwitch" />
+                        <!-- BRUTAL TAB -->
+                        <LinearLayout
+                            android:id="@+id/content_brutal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <LinearLayout style="@style/CardRow" android:orientation="vertical">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                                    <TextView style="@style/CardRowTitle" android:text="Spinbot" android:layout_weight="1"/>
+                                    <TextView android:id="@+id/txt_spinbot_val" style="@style/CardRowValue" android:text="360" />
+                                </LinearLayout>
+                                <SeekBar android:id="@+id/seek_spinbot" style="@style/CustomSeekBar" android:progress="360" android:max="360" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow" android:orientation="vertical">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                                    <TextView style="@style/CardRowTitle" android:text="Fast Fire" android:layout_weight="1"/>
+                                    <TextView android:id="@+id/txt_fastfire_val" style="@style/CardRowValue" android:text="290" />
+                                </LinearLayout>
+                                <SeekBar android:id="@+id/seek_fastfire" style="@style/CustomSeekBar" android:progress="290" android:max="500" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="Fly Hack" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_fly_hack" style="@style/CustomSwitch" />
+                            </LinearLayout>
+
+                            <LinearLayout style="@style/CardRow">
+                                <TextView style="@style/CardRowTitle" android:text="Enemypull" android:layout_weight="1"/>
+                                <androidx.appcompat.widget.SwitchCompat android:id="@+id/sw_enemypull" style="@style/CustomSwitch" />
+                            </LinearLayout>
                         </LinearLayout>
+
                     </LinearLayout>
                 </ScrollView>
             </LinearLayout>
