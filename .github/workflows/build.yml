@@ -24,10 +24,10 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v3
       with:
-        gradle-version: '8.7' # Yahan Gradle version fix kar diya
+        gradle-version: '8.7'
 
     - name: Build with Gradle (Debug)
-      run: gradle assembleDebug
+      run: gradle assembleDebug --stacktrace --info
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
