@@ -28,14 +28,14 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="CustomSwitch">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="track">@drawable/custom_switch_track</item>
-        <item name="thumb">@drawable/custom_switch_thumb</item>
-        <item name="android:minWidth">40dp</item>
-        <item name="android:minHeight">24dp</item>
-    </style>
+    <style name="CustomSwitch" parent="Widget.AppCompat.CompoundButton.Switch">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:track">@drawable/custom_switch_track</item>
+    <item name="android:thumb">@drawable/custom_switch_thumb</item>
+    <item name="android:minWidth">40dp</item>
+    <item name="android:minHeight">24dp</item>
+</style>
 
     <style name="CustomSeekBar">
         <item name="android:layout_width">match_parent</item>
